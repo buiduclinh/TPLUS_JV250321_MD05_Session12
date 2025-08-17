@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Danh sách bạn bè</h2>
+<ul>
+    <li th:each="f : ${friends}">
+        <span th:text="${f.fullName}"></span>
+        <a th:href="@{'/posts/get-all-post-friend/' + ${f.id}}">Ghé trang cá nhân</a>
+        <a th:href="@{'/messages/sender/' + ${session.user.id} + '/receiver/' + ${f.id}}">Nhắn tin</a>
+    </li>
+</ul>
+
+</body>
+</html>

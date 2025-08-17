@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Danh sách bài viết</h2>
+<a href="/posts/add">Thêm bài viết</a>
+<ul>
+    <li th:each="post : ${posts}">
+        <p th:text="${post.content}"></p>
+        <img th:if="${post.image}" th:src="${post.image}" width="200"/>
+        <a th:href="@{'/posts/delete/' + ${post.id}}"
+           onclick="return confirm('Bạn có chắc chắn muốn xóa?');">
+            Xóa
+        </a>
+    </li>
+</ul>
+
+</body>
+</html>

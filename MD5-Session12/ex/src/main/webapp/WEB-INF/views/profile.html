@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/users}" th:object="${user}" method="post" enctype="multipart/form-data">
+    <img th:if="${user.avatar}" th:src="${user.avatar}" width="150"/><br>
+    <input type="text" th:field="*{fullName}" placeholder="Full Name"/><br>
+    <input type="password" th:field="*{password}" placeholder="Password"/><br>
+    <input type="file" name="avatarFile"><br>
+    <button type="submit">Cập nhật</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{'/posts/write-on-the-wall/' + ${friendId}}" th:object="${post}" method="post" enctype="multipart/form-data">
+    <textarea th:field="*{content}" required></textarea><br>
+    <input type="file" name="imageFile"><br>
+    <button type="submit">Đăng bài</button>
+</form>
+
+</body>
+</html>

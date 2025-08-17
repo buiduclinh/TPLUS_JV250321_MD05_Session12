@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/posts/add}" th:object="${post}" method="post" enctype="multipart/form-data">
+    <label>Nội dung:</label>
+    <textarea th:field="*{content}" required></textarea><br>
+
+    <label>Hình ảnh:</label>
+    <input type="file" name="imageFile"><br>
+
+    <button type="submit">Đăng</button>
+</form>
+
+</body>
+</html>
